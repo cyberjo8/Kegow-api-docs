@@ -1,0 +1,3068 @@
+openapi: 3.0.3
+info:
+  title: Kegow Business API Docs V2 Copy
+  description: >-
+    ## Kegow Business API Xtrempay API
+
+
+    ##### This API uses a Bearer token
+
+
+    The bearer token enables requests to authenticate using an access key. In
+    this API, the bearer token takes in the value of {{clientKey}}
+
+
+    The clientKey's value is gotten from the Kegow Business wallet.
+
+
+    To get the Client key in the Kegow Business wallet
+
+
+    - **On Mobile:**
+        
+        - Login on the [DEV](https://business-staging-dot-kegow-315917.nw.r.appspot.com/login) environment: using the email and password,
+            
+        - Click the hamburger menu at the top right,
+            
+        - Navigate to the Security tab,
+            
+        - below it, click the generate button / copy the clientKey on the screen Authorization tab.
+            
+        - Copy the generated value and paste in the value in the clientKey variable within the Authorization tab in this collection.
+            
+        - The token value will get inherited to all the endpoints.
+            
+    - **On a Computer:**
+        
+        - Login using the email and password [here](https://business-staging-dot-kegow-315917.nw.r.appspot.com/login),
+            
+        - On the left pane navigate to the Security tab,
+            
+        - The Client key will be visible in green font
+            
+        - Below it, click the generate button and copy the value
+            
+        - Paste it into the value of the clientKey vairable in the Postman Authorization tab.
+            
+        - The token value will get inherited to all the endpoints.
+  version: 1.0.0
+  contact: {}
+servers:
+  - url: https://kegow-business-api-426lplcxta-ew.a.run.app/api/v2
+paths:
+  /business/me:
+    get:
+      tags:
+        - Business
+      summary: Get Business Details
+      description: >-
+        This endpoint makes an HTTP GET request to retrieve the details of the
+        current user's business. The request does not require any request body
+        parameters.
+
+
+        ### Request Body
+
+
+        This request does not require a request body.
+
+
+        ### Response
+
+
+        Upon a successful request, the response will include the following
+        fields:
+
+
+        - `id` (number): The unique identifier of the business.
+            
+        - `businessName` (string): The name of the business.
+            
+        - `contactPerson` (string): The name of the contact person for the
+        business.
+            
+        - `contactEmail` (string): The email address of the contact person.
+            
+        - `contactPhone` (string): The phone number of the contact person.
+            
+        - `industry` (string): The industry in which the business operates.
+            
+        - `businessType` (string): The type of business.
+            
+        - `businessDescription` (string): A brief description of the business.
+            
+        - `isBusinessVerified` (boolean): Indicates whether the business is
+        verified.
+            
+        - `address` (string): The address of the business.
+            
+        - `accountDetails` (array): An array containing account details, with
+        the following subfields:
+            
+            - `accountNumber` (string): The account number.
+                
+            - `accountName` (string): The name associated with the account.
+                
+            - `bankCode` (string): The bank code.
+                
+            - `bankName` (string): The name of the bank.
+                
+            - `tier` (number): The tier of the account.
+                
+            - `balance` (string): The account balance.
+                
+            - `status` (string): The status of the account.
+                
+
+        In case of a failed request, the response will include an error message
+        in the `message` field.
+      operationId: getBusinessDetails
+      responses:
+        '200':
+          description: Get Business Details
+          headers:
+            Access-Control-Allow-Origin:
+              schema:
+                type: string
+                example: '*'
+            Connection:
+              schema:
+                type: string
+                example: keep-alive
+            Content-Length:
+              schema:
+                type: string
+                example: '746'
+            Content-Security-Policy:
+              schema:
+                type: string
+                example: >-
+                  default-src 'self';base-uri 'self';font-src 'self' https:
+                  data:;form-action 'self';frame-ancestors 'self';img-src 'self'
+                  data:;object-src 'none';script-src 'self';script-src-attr
+                  'none';style-src 'self' https:
+                  'unsafe-inline';upgrade-insecure-requests
+            Cross-Origin-Embedder-Policy:
+              schema:
+                type: string
+                example: require-corp
+            Cross-Origin-Opener-Policy:
+              schema:
+                type: string
+                example: same-origin
+            Cross-Origin-Resource-Policy:
+              schema:
+                type: string
+                example: same-origin
+            Date:
+              schema:
+                type: string
+                example: Thu, 19 Jun 2025 16:05:54 GMT
+            ETag:
+              schema:
+                type: string
+                example: W/"2ea-v4ww7LtRz51Zu3rUDuMRH61s8mg"
+            Keep-Alive:
+              schema:
+                type: string
+                example: timeout=5
+            Origin-Agent-Cluster:
+              schema:
+                type: string
+                example: '?1'
+            Referrer-Policy:
+              schema:
+                type: string
+                example: no-referrer
+            Strict-Transport-Security:
+              schema:
+                type: string
+                example: max-age=15552000; includeSubDomains
+            X-Content-Type-Options:
+              schema:
+                type: string
+                example: nosniff
+            X-DNS-Prefetch-Control:
+              schema:
+                type: string
+                example: 'off'
+            X-Download-Options:
+              schema:
+                type: string
+                example: noopen
+            X-Frame-Options:
+              schema:
+                type: string
+                example: SAMEORIGIN
+            X-Permitted-Cross-Domain-Policies:
+              schema:
+                type: string
+                example: none
+            X-XSS-Protection:
+              schema:
+                type: string
+                example: '0'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      accountDetails:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            accountName:
+                              type: string
+                              example: SmartCity Plc
+                            accountNumber:
+                              type: string
+                              example: '301000002201'
+                            balance:
+                              type: string
+                              example: '4871160.730000'
+                            bankCode:
+                              type: string
+                              example: '100036'
+                            bankName:
+                              type: string
+                              example: KEGOW(CHAMSMOBILE)
+                            status:
+                              type: string
+                              example: unblocked
+                            tier:
+                              type: number
+                              example: 3
+                        example:
+                          - accountName: SmartCity Plc
+                            accountNumber: '301000002201'
+                            balance: '4871160.730000'
+                            bankCode: '100036'
+                            bankName: KEGOW(CHAMSMOBILE)
+                            status: unblocked
+                            tier: 3
+                      address:
+                        type: string
+                        example: Heaven is the goal
+                      businessDescription:
+                        type: string
+                        example: >-
+                          We create the best beautiful bespoke pieces for you,
+                          for all of your occasions.
+                      businessEmail:
+                        nullable: true
+                        example: null
+                      businessName:
+                        type: string
+                        example: SmartCity Plc
+                      businessPhone:
+                        type: string
+                        example: '08011000223'
+                      businessType:
+                        type: string
+                        example: full-merchant
+                      city:
+                        type: string
+                        example: Opebi
+                      contactEmail:
+                        type: string
+                        example: sosuji@chamsmobile.com
+                      contactPerson:
+                        type: string
+                        example: Osuji Sarah
+                      contactPhone:
+                        type: string
+                        example: '09023726870'
+                      employeeCount:
+                        type: string
+                        example: 11-50
+                      id:
+                        type: number
+                        example: 40
+                      industry:
+                        type: string
+                        example: Fashion
+                      lga:
+                        type: string
+                        example: Ajeromi-Ifelodun
+                      monthlyTransactionVolume:
+                        type: string
+                        example: 50000-200000
+                      state:
+                        type: string
+                        example: '25'
+                  message:
+                    type: string
+                    example: Successfully obtained business record
+              examples:
+                Get Business Details:
+                  value:
+                    data:
+                      accountDetails:
+                        - accountName: SmartCity Plc
+                          accountNumber: '301000002201'
+                          balance: '4871160.730000'
+                          bankCode: '100036'
+                          bankName: KEGOW(CHAMSMOBILE)
+                          status: unblocked
+                          tier: 3
+                      address: Heaven is the goal
+                      businessDescription: >-
+                        We create the best beautiful bespoke pieces for you, for
+                        all of your occasions.
+                      businessEmail: null
+                      businessName: SmartCity Plc
+                      businessPhone: '08011000223'
+                      businessType: full-merchant
+                      city: Opebi
+                      contactEmail: sosuji@chamsmobile.com
+                      contactPerson: Osuji Sarah
+                      contactPhone: '09023726870'
+                      employeeCount: 11-50
+                      id: 40
+                      industry: Fashion
+                      lga: Ajeromi-Ifelodun
+                      monthlyTransactionVolume: 50000-200000
+                      state: '25'
+                    message: Successfully obtained business record
+  /wallets/request-otp:
+    get:
+      tags:
+        - wallets v2
+        - Phone number verification
+      summary: validate-phone(request OTP)
+      description: >-
+        This endpoint triggers an HTTP GET request to retrieve an OTP for a
+        specific phone number associated with a wallet. The request should
+        include the phone number as a query parameter.
+
+
+        ### Request Body
+
+
+        No request body is required for this endpoint.
+
+
+        ### Response
+
+
+        - `success` (boolean): Indicates whether the OTP request was successful.
+            
+        - `message` (string): A message accompanying the response, if any.
+      operationId: validatePhoneRequestOtp
+      parameters:
+        - name: phoneNumber
+          in: query
+          schema:
+            type: string
+            example: '2349058961018'
+      responses:
+        '200':
+          description: validate-phone(request OTP)
+          headers:
+            Alt-Svc:
+              schema:
+                type: string
+                example: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+            Content-Length:
+              schema:
+                type: string
+                example: '51'
+            access-control-allow-origin:
+              schema:
+                type: string
+                example: '*'
+            content-security-policy:
+              schema:
+                type: string
+                example: >-
+                  default-src 'self';base-uri 'self';font-src 'self' https:
+                  data:;form-action 'self';frame-ancestors 'self';img-src 'self'
+                  data:;object-src 'none';script-src 'self';script-src-attr
+                  'none';style-src 'self' https:
+                  'unsafe-inline';upgrade-insecure-requests
+            cross-origin-embedder-policy:
+              schema:
+                type: string
+                example: require-corp
+            cross-origin-opener-policy:
+              schema:
+                type: string
+                example: same-origin
+            cross-origin-resource-policy:
+              schema:
+                type: string
+                example: same-origin
+            date:
+              schema:
+                type: string
+                example: Wed, 03 Dec 2025 12:15:46 GMT
+            etag:
+              schema:
+                type: string
+                example: W/"33-Wmp14LbkQLQHNflpo7Qgg6uDg3k"
+            origin-agent-cluster:
+              schema:
+                type: string
+                example: '?1'
+            referrer-policy:
+              schema:
+                type: string
+                example: no-referrer
+            server:
+              schema:
+                type: string
+                example: Google Frontend
+            strict-transport-security:
+              schema:
+                type: string
+                example: max-age=15552000; includeSubDomains
+            x-cloud-trace-context:
+              schema:
+                type: string
+                example: 7366a61c184b21cda2dfe08c9e2c509a;o=1
+            x-content-type-options:
+              schema:
+                type: string
+                example: nosniff
+            x-dns-prefetch-control:
+              schema:
+                type: string
+                example: 'off'
+            x-download-options:
+              schema:
+                type: string
+                example: noopen
+            x-frame-options:
+              schema:
+                type: string
+                example: SAMEORIGIN
+            x-permitted-cross-domain-policies:
+              schema:
+                type: string
+                example: none
+            x-xss-protection:
+              schema:
+                type: string
+                example: '0'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: OTP request successful
+                  success:
+                    type: boolean
+                    example: true
+              examples:
+                validate-phone(request OTP):
+                  value:
+                    message: OTP request successful
+                    success: true
+  /wallets/validate-otp:
+    post:
+      tags:
+        - wallets v2
+        - Phone number verification
+      summary: validate-phone(verify-otp)
+      description: >-
+        ### Validate OTP for Wallet
+
+
+        This endpoint is used to validate the OTP (One Time Password) for a
+        specific phone number the phone number must be the same as the phone
+        number query parameter in the GET request OTP.
+
+
+        #### Request Body
+
+
+        - phoneNumber (string, required): The phone number for which the OTP is
+        being validated a '+' sign should be at the beginning of the phone
+        number.
+            
+        - OTP (string, required): The One Time Password to be validated.
+            
+
+        Example:
+
+
+        ``` json
+
+        {
+          "phoneNumber": "+2349026884439",
+          "OTP": "123456"
+        }
+
+         ```
+
+        #### Response
+
+
+        The response for this request can be represented as a JSON schema:
+
+
+        ``` json
+
+        {
+          "type": "object",
+          "properties": {
+            "success": {
+              "type": "boolean"
+            },
+            "message": {
+              "type": "string"
+            },
+            "phoneVerificationId": {
+              "type": "string"
+            }
+          }
+        }
+
+         ```
+      operationId: validatePhoneVerifyOtp
+      requestBody:
+        content:
+          application/json:
+            examples:
+              validate-phone(verify-otp):
+                value: |-
+                  {
+                      "phoneNumber": "+2349088049226",
+                      "OTP": "123456"  // OTP Defaults to 123456 on development env
+                  }
+      responses:
+        '200':
+          description: validate-phone(verify-otp)
+          headers:
+            Alt-Svc:
+              schema:
+                type: string
+                example: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+            Content-Length:
+              schema:
+                type: string
+                example: '115'
+            access-control-allow-origin:
+              schema:
+                type: string
+                example: '*'
+            content-security-policy:
+              schema:
+                type: string
+                example: >-
+                  default-src 'self';base-uri 'self';font-src 'self' https:
+                  data:;form-action 'self';frame-ancestors 'self';img-src 'self'
+                  data:;object-src 'none';script-src 'self';script-src-attr
+                  'none';style-src 'self' https:
+                  'unsafe-inline';upgrade-insecure-requests
+            cross-origin-embedder-policy:
+              schema:
+                type: string
+                example: require-corp
+            cross-origin-opener-policy:
+              schema:
+                type: string
+                example: same-origin
+            cross-origin-resource-policy:
+              schema:
+                type: string
+                example: same-origin
+            date:
+              schema:
+                type: string
+                example: Wed, 03 Dec 2025 12:25:44 GMT
+            etag:
+              schema:
+                type: string
+                example: W/"73-L+WW/o6zG4lQhR4uuk6eW0oCcUg"
+            origin-agent-cluster:
+              schema:
+                type: string
+                example: '?1'
+            referrer-policy:
+              schema:
+                type: string
+                example: no-referrer
+            server:
+              schema:
+                type: string
+                example: Google Frontend
+            strict-transport-security:
+              schema:
+                type: string
+                example: max-age=15552000; includeSubDomains
+            x-cloud-trace-context:
+              schema:
+                type: string
+                example: ba9da29db498d486f59e5b6d692415f7;o=1
+            x-content-type-options:
+              schema:
+                type: string
+                example: nosniff
+            x-dns-prefetch-control:
+              schema:
+                type: string
+                example: 'off'
+            x-download-options:
+              schema:
+                type: string
+                example: noopen
+            x-frame-options:
+              schema:
+                type: string
+                example: SAMEORIGIN
+            x-permitted-cross-domain-policies:
+              schema:
+                type: string
+                example: none
+            x-xss-protection:
+              schema:
+                type: string
+                example: '0'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: OTP validation successful
+                  phoneVerificationId:
+                    type: string
+                    example: 5816a53a-0787-4bed-8c29-43448fcf24bf
+                  success:
+                    type: boolean
+                    example: true
+              examples:
+                validate-phone(verify-otp):
+                  value:
+                    message: OTP validation successful
+                    phoneVerificationId: 5816a53a-0787-4bed-8c29-43448fcf24bf
+                    success: true
+  /wallets:
+    get:
+      tags:
+        - wallets v2
+      summary: get-wallets
+      description: get-wallets
+      operationId: getWallets
+      parameters:
+        - name: walletReference
+          in: query
+          schema:
+            type: string
+            example: DAN12345670897123456789016
+        - name: accountNumber
+          in: query
+          schema:
+            type: string
+            example: '6000003839'
+        - name: page
+          in: query
+          schema:
+            type: string
+            example: '1'
+        - name: limit
+          in: query
+          schema:
+            type: string
+            example: '50'
+        - name: phoneNumber
+          in: query
+          schema:
+            type: string
+            example: '2349088049226'
+      responses:
+        '200':
+          description: res
+          headers:
+            Alt-Svc:
+              schema:
+                type: string
+                example: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+            Content-Length:
+              schema:
+                type: string
+                example: '5303'
+            access-control-allow-origin:
+              schema:
+                type: string
+                example: '*'
+            content-security-policy:
+              schema:
+                type: string
+                example: >-
+                  default-src 'self';base-uri 'self';font-src 'self' https:
+                  data:;form-action 'self';frame-ancestors 'self';img-src 'self'
+                  data:;object-src 'none';script-src 'self';script-src-attr
+                  'none';style-src 'self' https:
+                  'unsafe-inline';upgrade-insecure-requests
+            cross-origin-embedder-policy:
+              schema:
+                type: string
+                example: require-corp
+            cross-origin-opener-policy:
+              schema:
+                type: string
+                example: same-origin
+            cross-origin-resource-policy:
+              schema:
+                type: string
+                example: same-origin
+            date:
+              schema:
+                type: string
+                example: Thu, 19 Jun 2025 01:56:24 GMT
+            etag:
+              schema:
+                type: string
+                example: W/"14b7-woYbxdr7iKIKpP7oCiw3g2fwpn4"
+            origin-agent-cluster:
+              schema:
+                type: string
+                example: '?1'
+            referrer-policy:
+              schema:
+                type: string
+                example: no-referrer
+            server:
+              schema:
+                type: string
+                example: Google Frontend
+            strict-transport-security:
+              schema:
+                type: string
+                example: max-age=15552000; includeSubDomains
+            x-cloud-trace-context:
+              schema:
+                type: string
+                example: 30fe06799012c263246241c70a4f8187;o=1
+            x-content-type-options:
+              schema:
+                type: string
+                example: nosniff
+            x-dns-prefetch-control:
+              schema:
+                type: string
+                example: 'off'
+            x-download-options:
+              schema:
+                type: string
+                example: noopen
+            x-frame-options:
+              schema:
+                type: string
+                example: SAMEORIGIN
+            x-permitted-cross-domain-policies:
+              schema:
+                type: string
+                example: none
+            x-xss-protection:
+              schema:
+                type: string
+                example: '0'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                    example: successful
+                  page:
+                    type: number
+                    example: 1
+                  totalCount:
+                    type: number
+                    example: 12
+                  wallets:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        bvn:
+                          type: string
+                          example: '92123888888'
+                        dateOfBirth:
+                          type: string
+                          example: '1995-12-01T00:00:00.000Z'
+                        email:
+                          type: string
+                          nullable: true
+                          example: null
+                        firstname:
+                          type: string
+                          example: Onome
+                        id:
+                          type: number
+                          example: 235
+                        lastname:
+                          type: string
+                          example: Kimberly-Babalola
+                        middleName:
+                          type: string
+                          example: Brooklyn
+                        nin:
+                          type: string
+                          example: '11123774214'
+                        phoneNumber:
+                          type: string
+                          example: '2349155888888'
+                        photoUrl:
+                          type: string
+                          nullable: true
+                          example: >-
+                            https://static.remove.bg/uploader-examples/person/4_thumbnail.jpg
+                        topUpAccountDetails:
+                          type: object
+                          properties:
+                            accountName:
+                              type: string
+                              example: Onome Brooklyn Kimberly-Babalola
+                            accountNumber:
+                              type: string
+                              example: '6000002892'
+                            balance:
+                              type: string
+                              example: '0.000000'
+                            bankCode:
+                              type: string
+                              example: '100036'
+                            bankName:
+                              type: string
+                              example: KEGOW(CHAMSMOBILE)
+                            status:
+                              type: string
+                              example: unblocked
+                            tier:
+                              type: number
+                              example: 1
+                        walletName:
+                          type: string
+                          example: Kegow-chams
+                        walletReference:
+                          type: string
+                          example: Chams-00001
+                    example:
+                      - bvn: '92123888888'
+                        dateOfBirth: '1995-12-01T00:00:00.000Z'
+                        email: null
+                        firstname: Onome
+                        id: 235
+                        lastname: Kimberly-Babalola
+                        middleName: Brooklyn
+                        nin: '11123774214'
+                        phoneNumber: '2349155888888'
+                        photoUrl: >-
+                          https://static.remove.bg/uploader-examples/person/4_thumbnail.jpg
+                        topUpAccountDetails:
+                          accountName: Onome Brooklyn Kimberly-Babalola
+                          accountNumber: '6000002892'
+                          balance: '0.000000'
+                          bankCode: '100036'
+                          bankName: KEGOW(CHAMSMOBILE)
+                          status: unblocked
+                          tier: 1
+                        walletName: Kegow-chams
+                        walletReference: Chams-00001
+                      - bvn: '92123899999'
+                        dateOfBirth: '1995-12-01T00:00:00.000Z'
+                        email: null
+                        firstname: Banji
+                        id: 236
+                        lastname: Justina
+                        middleName: Rory
+                        nin: '11124514917'
+                        phoneNumber: '2349155899999'
+                        photoUrl: >-
+                          https://static.remove.bg/uploader-examples/person/4_thumbnail.jpg
+                        topUpAccountDetails:
+                          accountName: Banji Rory Justina
+                          accountNumber: '6000002893'
+                          balance: '0.000000'
+                          bankCode: '100036'
+                          bankName: KEGOW(CHAMSMOBILE)
+                          status: unblocked
+                          tier: 1
+                        walletName: Kegow-chams
+                        walletReference: Chams-00001
+                      - bvn: '11115555522'
+                        dateOfBirth: '1995-12-01T00:00:00.000Z'
+                        email: null
+                        firstname: Omawunmi
+                        id: 239
+                        lastname: Adegoke
+                        middleName: Rowan
+                        nin: '11100674062'
+                        phoneNumber: '2349111119876'
+                        photoUrl: >-
+                          https://static.remove.bg/uploader-examples/person/4_thumbnail.jpg
+                        topUpAccountDetails:
+                          accountName: Omawunmi Rowan Adegoke
+                          accountNumber: '6000002894'
+                          balance: '0.000000'
+                          bankCode: '100036'
+                          bankName: KEGOW(CHAMSMOBILE)
+                          status: unblocked
+                          tier: 1
+                        walletName: Kegow-chams
+                        walletReference: Chams-00002
+                      - bvn: '11115510101'
+                        dateOfBirth: '1995-12-01T00:00:00.000Z'
+                        email: null
+                        firstname: Augustina
+                        id: 240
+                        lastname: Maryam
+                        middleName: Corey
+                        nin: '11116609449'
+                        phoneNumber: '2349111110101'
+                        photoUrl: >-
+                          https://static.remove.bg/uploader-examples/person/4_thumbnail.jpg
+                        topUpAccountDetails:
+                          accountName: Augustina Corey Maryam
+                          accountNumber: '6000002895'
+                          balance: '0.000000'
+                          bankCode: '100036'
+                          bankName: KEGOW(CHAMSMOBILE)
+                          status: unblocked
+                          tier: 1
+                        walletName: Kegow-chams
+                        walletReference: Chams-00002
+                      - bvn: '11112121212'
+                        dateOfBirth: '1995-12-01T00:00:00.000Z'
+                        email: null
+                        firstname: Ayinde
+                        id: 241
+                        lastname: Okunola
+                        middleName: Quinn
+                        nin: '11195273214'
+                        phoneNumber: '2349112121212'
+                        photoUrl: >-
+                          https://static.remove.bg/uploader-examples/person/4_thumbnail.jpg
+                        topUpAccountDetails:
+                          accountName: Ayinde Quinn Okunola
+                          accountNumber: '6000002896'
+                          balance: '0.000000'
+                          bankCode: '100036'
+                          bankName: KEGOW(CHAMSMOBILE)
+                          status: unblocked
+                          tier: 1
+                        walletName: Kegow-chams
+                        walletReference: Chams-00002
+                      - bvn: '11112131313'
+                        dateOfBirth: '1995-12-01T00:00:00.000Z'
+                        email: null
+                        firstname: Aminu
+                        id: 242
+                        lastname: Jamiu
+                        middleName: Brooklyn
+                        nin: '11145930024'
+                        phoneNumber: '2349111313131'
+                        photoUrl: >-
+                          https://static.remove.bg/uploader-examples/person/4_thumbnail.jpg
+                        topUpAccountDetails:
+                          accountName: Aminu Brooklyn Jamiu
+                          accountNumber: '6000002901'
+                          balance: '0.000000'
+                          bankCode: '100036'
+                          bankName: KEGOW(CHAMSMOBILE)
+                          status: unblocked
+                          tier: 1
+                        walletName: Kegow-chams
+                        walletReference: Chams-00002
+                      - bvn: '11112676767'
+                        dateOfBirth: '1995-12-01T00:00:00.000Z'
+                        email: null
+                        firstname: Cherechi
+                        id: 243
+                        lastname: Oladeji
+                        middleName: Taylor
+                        nin: '11107371322'
+                        phoneNumber: '2349111111333'
+                        photoUrl: >-
+                          https://static.remove.bg/uploader-examples/person/4_thumbnail.jpg
+                        topUpAccountDetails:
+                          accountName: Cherechi Taylor Oladeji
+                          accountNumber: '6000002910'
+                          balance: '0.000000'
+                          bankCode: '100036'
+                          bankName: KEGOW(CHAMSMOBILE)
+                          status: unblocked
+                          tier: 1
+                        walletName: Kegow-chams
+                        walletReference: Chams-00002
+                      - bvn: '11112676666'
+                        dateOfBirth: '1995-12-01T00:00:00.000Z'
+                        email: null
+                        firstname: Tari
+                        id: 244
+                        lastname: Ismail
+                        middleName: Blake
+                        nin: '11160549869'
+                        phoneNumber: '2349118723133'
+                        photoUrl: >-
+                          https://static.remove.bg/uploader-examples/person/4_thumbnail.jpg
+                        topUpAccountDetails:
+                          accountName: Tari Blake Ismail
+                          accountNumber: '6000002911'
+                          balance: '0.000000'
+                          bankCode: '100036'
+                          bankName: KEGOW(CHAMSMOBILE)
+                          status: unblocked
+                          tier: 1
+                        walletName: Kegow-chams
+                        walletReference: Chams-00002
+                      - bvn: '12345678901'
+                        dateOfBirth: '1996-12-01T00:00:00.000Z'
+                        email: test@example.com
+                        firstname: Shade
+                        id: 252
+                        lastname: Abosede
+                        middleName: Rory
+                        nin: '12345678901'
+                        phoneNumber: '2347012345678'
+                        photoUrl: null
+                        topUpAccountDetails:
+                          accountName: Shade Rory Abosede
+                          accountNumber: '6000003088'
+                          balance: '0.000000'
+                          bankCode: '100036'
+                          bankName: KEGOW(CHAMSMOBILE)
+                          status: unblocked
+                          tier: 1
+                        walletName: Savings Wallet
+                        walletReference: SC12345678901234567890126
+                      - bvn: '12345678901'
+                        dateOfBirth: '1996-12-01T00:00:00.000Z'
+                        email: test@example.com
+                        firstname: Shade
+                        id: 253
+                        lastname: Abosede
+                        middleName: Rory
+                        nin: '12345678901'
+                        phoneNumber: '2347012345679'
+                        photoUrl: null
+                        topUpAccountDetails:
+                          accountName: Shade Rory Abosede
+                          accountNumber: '6000003089'
+                          balance: '0.000000'
+                          bankCode: '100036'
+                          bankName: KEGOW(CHAMSMOBILE)
+                          status: unblocked
+                          tier: 1
+                        walletName: Savings Wallet
+                        walletReference: SC12345678901234567890125
+              examples:
+                res:
+                  value:
+                    msg: successful
+                    page: 1
+                    totalCount: 12
+                    wallets:
+                      - bvn: '92123888888'
+                        dateOfBirth: '1995-12-01T00:00:00.000Z'
+                        email: null
+                        firstname: Onome
+                        id: 235
+                        lastname: Kimberly-Babalola
+                        middleName: Brooklyn
+                        nin: '11123774214'
+                        phoneNumber: '2349155888888'
+                        photoUrl: >-
+                          https://static.remove.bg/uploader-examples/person/4_thumbnail.jpg
+                        topUpAccountDetails:
+                          accountName: Onome Brooklyn Kimberly-Babalola
+                          accountNumber: '6000002892'
+                          balance: '0.000000'
+                          bankCode: '100036'
+                          bankName: KEGOW(CHAMSMOBILE)
+                          status: unblocked
+                          tier: 1
+                        walletName: Kegow-chams
+                        walletReference: Chams-00001
+                      - bvn: '92123899999'
+                        dateOfBirth: '1995-12-01T00:00:00.000Z'
+                        email: null
+                        firstname: Banji
+                        id: 236
+                        lastname: Justina
+                        middleName: Rory
+                        nin: '11124514917'
+                        phoneNumber: '2349155899999'
+                        photoUrl: >-
+                          https://static.remove.bg/uploader-examples/person/4_thumbnail.jpg
+                        topUpAccountDetails:
+                          accountName: Banji Rory Justina
+                          accountNumber: '6000002893'
+                          balance: '0.000000'
+                          bankCode: '100036'
+                          bankName: KEGOW(CHAMSMOBILE)
+                          status: unblocked
+                          tier: 1
+                        walletName: Kegow-chams
+                        walletReference: Chams-00001
+                      - bvn: '11115555522'
+                        dateOfBirth: '1995-12-01T00:00:00.000Z'
+                        email: null
+                        firstname: Omawunmi
+                        id: 239
+                        lastname: Adegoke
+                        middleName: Rowan
+                        nin: '11100674062'
+                        phoneNumber: '2349111119876'
+                        photoUrl: >-
+                          https://static.remove.bg/uploader-examples/person/4_thumbnail.jpg
+                        topUpAccountDetails:
+                          accountName: Omawunmi Rowan Adegoke
+                          accountNumber: '6000002894'
+                          balance: '0.000000'
+                          bankCode: '100036'
+                          bankName: KEGOW(CHAMSMOBILE)
+                          status: unblocked
+                          tier: 1
+                        walletName: Kegow-chams
+                        walletReference: Chams-00002
+                      - bvn: '11115510101'
+                        dateOfBirth: '1995-12-01T00:00:00.000Z'
+                        email: null
+                        firstname: Augustina
+                        id: 240
+                        lastname: Maryam
+                        middleName: Corey
+                        nin: '11116609449'
+                        phoneNumber: '2349111110101'
+                        photoUrl: >-
+                          https://static.remove.bg/uploader-examples/person/4_thumbnail.jpg
+                        topUpAccountDetails:
+                          accountName: Augustina Corey Maryam
+                          accountNumber: '6000002895'
+                          balance: '0.000000'
+                          bankCode: '100036'
+                          bankName: KEGOW(CHAMSMOBILE)
+                          status: unblocked
+                          tier: 1
+                        walletName: Kegow-chams
+                        walletReference: Chams-00002
+                      - bvn: '11112121212'
+                        dateOfBirth: '1995-12-01T00:00:00.000Z'
+                        email: null
+                        firstname: Ayinde
+                        id: 241
+                        lastname: Okunola
+                        middleName: Quinn
+                        nin: '11195273214'
+                        phoneNumber: '2349112121212'
+                        photoUrl: >-
+                          https://static.remove.bg/uploader-examples/person/4_thumbnail.jpg
+                        topUpAccountDetails:
+                          accountName: Ayinde Quinn Okunola
+                          accountNumber: '6000002896'
+                          balance: '0.000000'
+                          bankCode: '100036'
+                          bankName: KEGOW(CHAMSMOBILE)
+                          status: unblocked
+                          tier: 1
+                        walletName: Kegow-chams
+                        walletReference: Chams-00002
+                      - bvn: '11112131313'
+                        dateOfBirth: '1995-12-01T00:00:00.000Z'
+                        email: null
+                        firstname: Aminu
+                        id: 242
+                        lastname: Jamiu
+                        middleName: Brooklyn
+                        nin: '11145930024'
+                        phoneNumber: '2349111313131'
+                        photoUrl: >-
+                          https://static.remove.bg/uploader-examples/person/4_thumbnail.jpg
+                        topUpAccountDetails:
+                          accountName: Aminu Brooklyn Jamiu
+                          accountNumber: '6000002901'
+                          balance: '0.000000'
+                          bankCode: '100036'
+                          bankName: KEGOW(CHAMSMOBILE)
+                          status: unblocked
+                          tier: 1
+                        walletName: Kegow-chams
+                        walletReference: Chams-00002
+                      - bvn: '11112676767'
+                        dateOfBirth: '1995-12-01T00:00:00.000Z'
+                        email: null
+                        firstname: Cherechi
+                        id: 243
+                        lastname: Oladeji
+                        middleName: Taylor
+                        nin: '11107371322'
+                        phoneNumber: '2349111111333'
+                        photoUrl: >-
+                          https://static.remove.bg/uploader-examples/person/4_thumbnail.jpg
+                        topUpAccountDetails:
+                          accountName: Cherechi Taylor Oladeji
+                          accountNumber: '6000002910'
+                          balance: '0.000000'
+                          bankCode: '100036'
+                          bankName: KEGOW(CHAMSMOBILE)
+                          status: unblocked
+                          tier: 1
+                        walletName: Kegow-chams
+                        walletReference: Chams-00002
+                      - bvn: '11112676666'
+                        dateOfBirth: '1995-12-01T00:00:00.000Z'
+                        email: null
+                        firstname: Tari
+                        id: 244
+                        lastname: Ismail
+                        middleName: Blake
+                        nin: '11160549869'
+                        phoneNumber: '2349118723133'
+                        photoUrl: >-
+                          https://static.remove.bg/uploader-examples/person/4_thumbnail.jpg
+                        topUpAccountDetails:
+                          accountName: Tari Blake Ismail
+                          accountNumber: '6000002911'
+                          balance: '0.000000'
+                          bankCode: '100036'
+                          bankName: KEGOW(CHAMSMOBILE)
+                          status: unblocked
+                          tier: 1
+                        walletName: Kegow-chams
+                        walletReference: Chams-00002
+                      - bvn: '12345678901'
+                        dateOfBirth: '1996-12-01T00:00:00.000Z'
+                        email: test@example.com
+                        firstname: Shade
+                        id: 252
+                        lastname: Abosede
+                        middleName: Rory
+                        nin: '12345678901'
+                        phoneNumber: '2347012345678'
+                        photoUrl: null
+                        topUpAccountDetails:
+                          accountName: Shade Rory Abosede
+                          accountNumber: '6000003088'
+                          balance: '0.000000'
+                          bankCode: '100036'
+                          bankName: KEGOW(CHAMSMOBILE)
+                          status: unblocked
+                          tier: 1
+                        walletName: Savings Wallet
+                        walletReference: SC12345678901234567890126
+                      - bvn: '12345678901'
+                        dateOfBirth: '1996-12-01T00:00:00.000Z'
+                        email: test@example.com
+                        firstname: Shade
+                        id: 253
+                        lastname: Abosede
+                        middleName: Rory
+                        nin: '12345678901'
+                        phoneNumber: '2347012345679'
+                        photoUrl: null
+                        topUpAccountDetails:
+                          accountName: Shade Rory Abosede
+                          accountNumber: '6000003089'
+                          balance: '0.000000'
+                          bankCode: '100036'
+                          bankName: KEGOW(CHAMSMOBILE)
+                          status: unblocked
+                          tier: 1
+                        walletName: Savings Wallet
+                        walletReference: SC12345678901234567890125
+    post:
+      tags:
+        - wallets v2
+      summary: create wallet
+      description: create wallet
+      operationId: createWallet
+      requestBody:
+        content:
+          application/json:
+            examples:
+              create wallet:
+                value: |-
+                  {
+                    "walletReference": "DAN12345670897123456789016", // [BUSINESS NAME INITIALS][10 digits][13 digits timestamp]
+                    "walletName": "kegow-chams",
+                    "phoneVerificationId": "5816a53a-0787-4bed-8c29-43448fcf24bf", // This should be a valid phone verification record ID for the business
+                    "photo": "https://randompicturegenerator.com/img/picture-generator/54e6d34a4e55a914f1dc8460962e33791c3ad6e04e5074417d2d73dc964dc6_640.jpg", // URL to a valid image
+                    "address": "123 Main Street, City, State",
+                    "dateOfBirth": "2000-12-01", // ISO date string
+                    "bvn": "12345678901", // 11-digit BVN used if NIN is not provided
+                    //"nin":"01234567890" //11-digit NIN used if BVN is not Provided
+                    "email": "dan@example.com"
+                    // "utilityBill": "https://example.com/utility-bill.jpg" // Optional for Tier 1
+                  }
+      responses:
+        '201':
+          description: create wallet
+          headers:
+            Alt-Svc:
+              schema:
+                type: string
+                example: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+            Content-Length:
+              schema:
+                type: string
+                example: '107'
+            access-control-allow-origin:
+              schema:
+                type: string
+                example: '*'
+            content-security-policy:
+              schema:
+                type: string
+                example: >-
+                  default-src 'self';base-uri 'self';font-src 'self' https:
+                  data:;form-action 'self';frame-ancestors 'self';img-src 'self'
+                  data:;object-src 'none';script-src 'self';script-src-attr
+                  'none';style-src 'self' https:
+                  'unsafe-inline';upgrade-insecure-requests
+            cross-origin-embedder-policy:
+              schema:
+                type: string
+                example: require-corp
+            cross-origin-opener-policy:
+              schema:
+                type: string
+                example: same-origin
+            cross-origin-resource-policy:
+              schema:
+                type: string
+                example: same-origin
+            date:
+              schema:
+                type: string
+                example: Wed, 03 Dec 2025 14:25:37 GMT
+            etag:
+              schema:
+                type: string
+                example: W/"6b-I+se8gwujQXP8PX4tIOUCl9Om2I"
+            origin-agent-cluster:
+              schema:
+                type: string
+                example: '?1'
+            referrer-policy:
+              schema:
+                type: string
+                example: no-referrer
+            server:
+              schema:
+                type: string
+                example: Google Frontend
+            strict-transport-security:
+              schema:
+                type: string
+                example: max-age=15552000; includeSubDomains
+            x-cloud-trace-context:
+              schema:
+                type: string
+                example: 6c94370f47937d6faed6469d7535902f;o=1
+            x-content-type-options:
+              schema:
+                type: string
+                example: nosniff
+            x-dns-prefetch-control:
+              schema:
+                type: string
+                example: 'off'
+            x-download-options:
+              schema:
+                type: string
+                example: noopen
+            x-frame-options:
+              schema:
+                type: string
+                example: SAMEORIGIN
+            x-permitted-cross-domain-policies:
+              schema:
+                type: string
+                example: none
+            x-xss-protection:
+              schema:
+                type: string
+                example: '0'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  requestSuccessful:
+                    type: boolean
+                    example: true
+                  responseBody:
+                    type: object
+                    properties:
+                      accountNumber:
+                        type: string
+                        example: '6000003839'
+                  responseMessage:
+                    type: string
+                    example: wallet created
+              examples:
+                create wallet:
+                  value:
+                    requestSuccessful: true
+                    responseBody:
+                      accountNumber: '6000003839'
+                    responseMessage: wallet created
+  /wallets/balance:
+    get:
+      tags:
+        - wallets v2
+      summary: wallet balance
+      description: wallet balance
+      operationId: walletBalance
+      parameters:
+        - name: accountNumber
+          in: query
+          schema:
+            type: string
+            example: '6000003839'
+      requestBody:
+        content:
+          application/json:
+            examples:
+              wallet balance:
+                value: ''
+      responses:
+        '200':
+          description: wallet balance
+          headers:
+            Alt-Svc:
+              schema:
+                type: string
+                example: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+            Content-Length:
+              schema:
+                type: string
+                example: '248'
+            access-control-allow-origin:
+              schema:
+                type: string
+                example: '*'
+            content-security-policy:
+              schema:
+                type: string
+                example: >-
+                  default-src 'self';base-uri 'self';font-src 'self' https:
+                  data:;form-action 'self';frame-ancestors 'self';img-src 'self'
+                  data:;object-src 'none';script-src 'self';script-src-attr
+                  'none';style-src 'self' https:
+                  'unsafe-inline';upgrade-insecure-requests
+            cross-origin-embedder-policy:
+              schema:
+                type: string
+                example: require-corp
+            cross-origin-opener-policy:
+              schema:
+                type: string
+                example: same-origin
+            cross-origin-resource-policy:
+              schema:
+                type: string
+                example: same-origin
+            date:
+              schema:
+                type: string
+                example: Wed, 03 Dec 2025 14:54:25 GMT
+            etag:
+              schema:
+                type: string
+                example: W/"f8-53QXEZUVUXu5+rK9SYxHPSVd8jo"
+            origin-agent-cluster:
+              schema:
+                type: string
+                example: '?1'
+            referrer-policy:
+              schema:
+                type: string
+                example: no-referrer
+            server:
+              schema:
+                type: string
+                example: Google Frontend
+            strict-transport-security:
+              schema:
+                type: string
+                example: max-age=15552000; includeSubDomains
+            x-cloud-trace-context:
+              schema:
+                type: string
+                example: 718a9f42983de7a14d1123b1828cf215;o=1
+            x-content-type-options:
+              schema:
+                type: string
+                example: nosniff
+            x-dns-prefetch-control:
+              schema:
+                type: string
+                example: 'off'
+            x-download-options:
+              schema:
+                type: string
+                example: noopen
+            x-frame-options:
+              schema:
+                type: string
+                example: SAMEORIGIN
+            x-permitted-cross-domain-policies:
+              schema:
+                type: string
+                example: none
+            x-xss-protection:
+              schema:
+                type: string
+                example: '0'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  requestSuccessful:
+                    type: boolean
+                    example: true
+                  responseBody:
+                    type: object
+                    properties:
+                      availableBalance:
+                        type: string
+                        example: '0.00'
+                      dailyTransactionLimit:
+                        type: string
+                        example: '50000.00'
+                      dailyTransactionValue:
+                        type: string
+                        example: '0.00'
+                      ledgerBalance:
+                        type: string
+                        example: '0.00'
+                      singleTransactionLimit:
+                        type: string
+                        example: '20000.00'
+                  responseMessage:
+                    type: string
+                    example: Successfully obtained user record
+              examples:
+                wallet balance:
+                  value:
+                    requestSuccessful: true
+                    responseBody:
+                      availableBalance: '0.00'
+                      dailyTransactionLimit: '50000.00'
+                      dailyTransactionValue: '0.00'
+                      ledgerBalance: '0.00'
+                      singleTransactionLimit: '20000.00'
+                    responseMessage: Successfully obtained user record
+  /wallets/transactions:
+    get:
+      tags:
+        - wallets v2
+      summary: wallet transactions
+      description: wallet transactions
+      operationId: walletTransactions
+      parameters:
+        - name: accountNumber
+          in: query
+          schema:
+            type: string
+            example: '6000003839'
+      responses:
+        '200':
+          description: wallet transactions
+          headers:
+            Access-Control-Allow-Origin:
+              schema:
+                type: string
+                example: '*'
+            Connection:
+              schema:
+                type: string
+                example: keep-alive
+            Content-Length:
+              schema:
+                type: string
+                example: '987'
+            Content-Security-Policy:
+              schema:
+                type: string
+                example: >-
+                  default-src 'self';base-uri 'self';font-src 'self' https:
+                  data:;form-action 'self';frame-ancestors 'self';img-src 'self'
+                  data:;object-src 'none';script-src 'self';script-src-attr
+                  'none';style-src 'self' https:
+                  'unsafe-inline';upgrade-insecure-requests
+            Cross-Origin-Embedder-Policy:
+              schema:
+                type: string
+                example: require-corp
+            Cross-Origin-Opener-Policy:
+              schema:
+                type: string
+                example: same-origin
+            Cross-Origin-Resource-Policy:
+              schema:
+                type: string
+                example: same-origin
+            Date:
+              schema:
+                type: string
+                example: Thu, 19 Jun 2025 15:52:36 GMT
+            ETag:
+              schema:
+                type: string
+                example: W/"3db-9pLvmZOmWTXv7kzJLoL3COsQniY"
+            Keep-Alive:
+              schema:
+                type: string
+                example: timeout=5
+            Origin-Agent-Cluster:
+              schema:
+                type: string
+                example: '?1'
+            Referrer-Policy:
+              schema:
+                type: string
+                example: no-referrer
+            Strict-Transport-Security:
+              schema:
+                type: string
+                example: max-age=15552000; includeSubDomains
+            X-Content-Type-Options:
+              schema:
+                type: string
+                example: nosniff
+            X-DNS-Prefetch-Control:
+              schema:
+                type: string
+                example: 'off'
+            X-Download-Options:
+              schema:
+                type: string
+                example: noopen
+            X-Frame-Options:
+              schema:
+                type: string
+                example: SAMEORIGIN
+            X-Permitted-Cross-Domain-Policies:
+              schema:
+                type: string
+                example: none
+            X-XSS-Protection:
+              schema:
+                type: string
+                example: '0'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  requestSuccessful:
+                    type: boolean
+                    example: true
+                  responseBody:
+                    type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            amount:
+                              type: string
+                              example: '10.00'
+                            availableBalanceAfter:
+                              nullable: true
+                              example: null
+                            narration:
+                              type: string
+                              example: Payment for services
+                            paymentReference:
+                              type: string
+                              example: b57c9826-13b9-45ad-bbd9-841e36449493
+                            receiver:
+                              type: string
+                              example: '0123456789'
+                            sender:
+                              type: string
+                              example: '6000003089'
+                            status:
+                              type: string
+                              example: success
+                            transactionReference:
+                              type: string
+                              example: b57c9826-13b9-45ad-bbd9-841e36449493
+                            transactionType:
+                              type: string
+                              example: DEBIT
+                        example:
+                          - amount: '10.00'
+                            availableBalanceAfter: null
+                            narration: Payment for services
+                            paymentReference: b57c9826-13b9-45ad-bbd9-841e36449493
+                            receiver: '0123456789'
+                            sender: '6000003089'
+                            status: success
+                            transactionReference: b57c9826-13b9-45ad-bbd9-841e36449493
+                            transactionType: DEBIT
+                          - amount: '5000.00'
+                            availableBalanceAfter: null
+                            narration: Payment for services
+                            paymentReference: b57c9826-13b9-45ad-bbd9-841e36449493
+                            receiver: '0123456789'
+                            sender: '6000003089'
+                            status: success
+                            transactionReference: b57c9826-13b9-45ad-bbd9-841e36449493
+                            transactionType: DEBIT
+                          - amount: '0.75'
+                            availableBalanceAfter: null
+                            narration: Payment for services
+                            paymentReference: b57c9826-13b9-45ad-bbd9-841e36449493
+                            receiver: '0123456789'
+                            sender: '6000003089'
+                            status: success
+                            transactionReference: b57c9826-13b9-45ad-bbd9-841e36449493
+                            transactionType: DEBIT
+                      page:
+                        type: number
+                        example: 1
+                      totalCount:
+                        type: number
+                        example: 3
+                  responseMessage:
+                    type: string
+                    example: success
+              examples:
+                wallet transactions:
+                  value:
+                    requestSuccessful: true
+                    responseBody:
+                      data:
+                        - amount: '10.00'
+                          availableBalanceAfter: null
+                          narration: Payment for services
+                          paymentReference: b57c9826-13b9-45ad-bbd9-841e36449493
+                          receiver: '0123456789'
+                          sender: '6000003089'
+                          status: success
+                          transactionReference: b57c9826-13b9-45ad-bbd9-841e36449493
+                          transactionType: DEBIT
+                        - amount: '5000.00'
+                          availableBalanceAfter: null
+                          narration: Payment for services
+                          paymentReference: b57c9826-13b9-45ad-bbd9-841e36449493
+                          receiver: '0123456789'
+                          sender: '6000003089'
+                          status: success
+                          transactionReference: b57c9826-13b9-45ad-bbd9-841e36449493
+                          transactionType: DEBIT
+                        - amount: '0.75'
+                          availableBalanceAfter: null
+                          narration: Payment for services
+                          paymentReference: b57c9826-13b9-45ad-bbd9-841e36449493
+                          receiver: '0123456789'
+                          sender: '6000003089'
+                          status: success
+                          transactionReference: b57c9826-13b9-45ad-bbd9-841e36449493
+                          transactionType: DEBIT
+                      page: 1
+                      totalCount: 3
+                    responseMessage: success
+  /wallets/upgrade-tier:
+    post:
+      tags:
+        - wallets v2
+      summary: tier-upgrade (tier 1 -> tier 2)
+      description: tier-upgrade (tier 1 -> tier 2)
+      operationId: tierUpgradeTier1Tier2
+      requestBody:
+        content:
+          application/json:
+            examples:
+              tier-upgrade (tier 1 -> tier 2):
+                value: |
+                  // #### Example Request (Tier 3)
+                  {
+                      "accountNumber": "6000003507",
+                      "bvn": "74345678901"
+                  }
+              tier-upgrade (tier 2 -> tier 3):
+                value: |-
+                  // #### Example Request (Tier 3)
+                  {
+                      "accountNumber": "6000003507",
+                      "utilityBill": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSj6Fk8JRNuTO-PwfCuX-NgtMrA33MovlGz6w&s"
+                  }
+      responses:
+        '200':
+          description: tier-upgrade (tier 1 -> tier 2) / tier-upgrade (tier 2 -> tier 3)
+          headers:
+            Access-Control-Allow-Origin:
+              schema:
+                type: string
+                example: '*'
+            Connection:
+              schema:
+                type: string
+                example: keep-alive
+            Content-Length:
+              schema:
+                type: string
+                example: '210'
+            Content-Security-Policy:
+              schema:
+                type: string
+                example: >-
+                  default-src 'self';base-uri 'self';font-src 'self' https:
+                  data:;form-action 'self';frame-ancestors 'self';img-src 'self'
+                  data:;object-src 'none';script-src 'self';script-src-attr
+                  'none';style-src 'self' https:
+                  'unsafe-inline';upgrade-insecure-requests
+            Cross-Origin-Embedder-Policy:
+              schema:
+                type: string
+                example: require-corp
+            Cross-Origin-Opener-Policy:
+              schema:
+                type: string
+                example: same-origin
+            Cross-Origin-Resource-Policy:
+              schema:
+                type: string
+                example: same-origin
+            Date:
+              schema:
+                type: string
+                example: Wed, 27 Aug 2025 16:23:00 GMT
+            ETag:
+              schema:
+                type: string
+                example: W/"d2-npmmcn4xDyd0AJr+DxMfZv12gys"
+            Keep-Alive:
+              schema:
+                type: string
+                example: timeout=5
+            Origin-Agent-Cluster:
+              schema:
+                type: string
+                example: '?1'
+            Referrer-Policy:
+              schema:
+                type: string
+                example: no-referrer
+            Strict-Transport-Security:
+              schema:
+                type: string
+                example: max-age=15552000; includeSubDomains
+            X-Content-Type-Options:
+              schema:
+                type: string
+                example: nosniff
+            X-DNS-Prefetch-Control:
+              schema:
+                type: string
+                example: 'off'
+            X-Download-Options:
+              schema:
+                type: string
+                example: noopen
+            X-Frame-Options:
+              schema:
+                type: string
+                example: SAMEORIGIN
+            X-Permitted-Cross-Domain-Policies:
+              schema:
+                type: string
+                example: none
+            X-XSS-Protection:
+              schema:
+                type: string
+                example: '0'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  requestSuccessful:
+                    type: boolean
+                    example: true
+                  responseBody:
+                    type: object
+                    properties:
+                      currentTier:
+                        type: number
+                        example: 1
+                      message:
+                        type: string
+                        example: Successfully upgraded to Tier 2
+                      requiresAdminApproval:
+                        type: boolean
+                        example: false
+                      success:
+                        type: boolean
+                        example: true
+                      targetTier:
+                        type: number
+                        example: 2
+                  responseMessage:
+                    type: string
+                    example: success
+              examples:
+                tier-upgrade (tier 1 -> tier 2):
+                  value:
+                    requestSuccessful: true
+                    responseBody:
+                      currentTier: 1
+                      message: Successfully upgraded to Tier 2
+                      requiresAdminApproval: false
+                      success: true
+                      targetTier: 2
+                    responseMessage: success
+                tier-upgrade (tier 2 -> tier 3):
+                  value:
+                    requestSuccessful: true
+                    responseBody:
+                      currentTier: 2
+                      message: Tier 3 upgrade request submitted for admin approval
+                      requiresAdminApproval: true
+                      success: true
+                      targetTier: 3
+                    responseMessage: success
+  /kyc/verify-nin:
+    post:
+      tags:
+        - kyc
+      summary: verify-nin
+      description: verify-nin
+      operationId: verifyNin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                bvn:
+                  type: string
+                  example: '12345678901'
+                dateOfBirth:
+                  type: string
+                  example: '2000-01-12'
+                matchStatus:
+                  type: string
+                  example: NOT_MATCHED
+                photoUrl:
+                  type: string
+                  example: >-
+                    https://static.remove.bg/uploader-examples/person/4_thumbnail.jpg
+            examples:
+              verify-bvn:
+                value:
+                  bvn: '12345678901'
+                  dateOfBirth: '2000-01-12'
+                  matchStatus: NOT_MATCHED
+                  photoUrl: >-
+                    https://static.remove.bg/uploader-examples/person/4_thumbnail.jpg
+              verify-nin:
+                value:
+                  dateOfBirth: '2000-12-01'
+                  nin: '01234567890'
+                  photoUrl: >-
+                    https://res.cloudinary.com/dufmrhrbp/image/upload/v1762956514/olaikecoop/nin_slips/3JpeBc.bmp
+      responses:
+        '200':
+          description: ''
+        '400':
+          description: verify-nin / verify-bvn
+          headers:
+            Alt-Svc:
+              schema:
+                type: string
+                example: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+            Content-Length:
+              schema:
+                type: string
+                example: '47'
+            access-control-allow-origin:
+              schema:
+                type: string
+                example: '*'
+            content-security-policy:
+              schema:
+                type: string
+                example: >-
+                  default-src 'self';base-uri 'self';font-src 'self' https:
+                  data:;form-action 'self';frame-ancestors 'self';img-src 'self'
+                  data:;object-src 'none';script-src 'self';script-src-attr
+                  'none';style-src 'self' https:
+                  'unsafe-inline';upgrade-insecure-requests
+            cross-origin-embedder-policy:
+              schema:
+                type: string
+                example: require-corp
+            cross-origin-opener-policy:
+              schema:
+                type: string
+                example: same-origin
+            cross-origin-resource-policy:
+              schema:
+                type: string
+                example: same-origin
+            date:
+              schema:
+                type: string
+                example: Wed, 03 Dec 2025 13:59:08 GMT
+            etag:
+              schema:
+                type: string
+                example: W/"2f-HzaPS5w8GMx+12ucViF1NEgW/d0"
+            origin-agent-cluster:
+              schema:
+                type: string
+                example: '?1'
+            referrer-policy:
+              schema:
+                type: string
+                example: no-referrer
+            server:
+              schema:
+                type: string
+                example: Google Frontend
+            strict-transport-security:
+              schema:
+                type: string
+                example: max-age=15552000; includeSubDomains
+            x-cloud-trace-context:
+              schema:
+                type: string
+                example: 0634d9e2972113cdea99f495b3ab1625;o=1
+            x-content-type-options:
+              schema:
+                type: string
+                example: nosniff
+            x-dns-prefetch-control:
+              schema:
+                type: string
+                example: 'off'
+            x-download-options:
+              schema:
+                type: string
+                example: noopen
+            x-frame-options:
+              schema:
+                type: string
+                example: SAMEORIGIN
+            x-permitted-cross-domain-policies:
+              schema:
+                type: string
+                example: none
+            x-xss-protection:
+              schema:
+                type: string
+                example: '0'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: Insufficient balance
+              examples:
+                verify-bvn:
+                  value:
+                    error: true
+                    message: Insufficient balance
+                verify-nin:
+                  value:
+                    error: true
+                    message: Insufficient balance
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+security:
+  - bearerAuth: []
+tags:
+  - name: Business
+    description: >-
+      ### Business API Documentation
+
+
+      This API retrieves business details and transactions.
+
+
+      To generate the client keylogin to the Kegow business web applicaton, go
+      to security and copy the client key. Then pass in the variable value in
+      the global clientKey variable.
+
+
+      #### 1.) Get Business details
+
+
+      - **Endpoint:** `GET api/business/me`
+          
+      - **Description:** This endpoint retrieves the details of the current
+      user's business.
+          
+      - **Response:**
+          
+          - `200 OK`: The business information was retrieved successfully.
+              
+          - `400 Bad Request`: The request was invalid due to missing or incorrect parameters
+              
+          - `404 Not Found`: User's business wasn't found
+              
+          - `500 Internal Server Error`: Unexpected server-side error
+              
+
+      #### 2.) Get All Transactions
+
+
+      - **Endpoint:** `GET
+      api/business/me/transactions?startDate&EndDate&page&limit`
+          
+      - **Description:** This endpoint retrieves the transactions for the
+      authenticated business within the specified date range. The request should
+      include the start date, end date, page number, and limit for the number of
+      transactions per page.
+          
+      - **Response:**
+          
+          - `200 OK`: The transactions were recieved successfully
+              
+          - `400 Bad Request`: The request was invalid due to missing or incorrect parameters
+              
+          - `401 Unauthorized`: Does not have the necessary permissions to access the business's transactions
+              
+          - `404 Not Found`: Business with authenticated user's ID not found
+              
+          - `500 Internal Server Error`: Unexpected server-side error
+              
+
+      ### 3.) Get Business Transactions by Ref
+
+
+      - **Endpoint:** `GET api/business/me/transactions/refNumber`
+          
+      - **Description:** This endpoint allows you to retrieve the details of a
+      specific business transaction through the Reference Number.
+          
+      - **Response:**
+          
+          - `200 OK`: The transaction details were retrieved successfully
+              
+          - `400 Bad Request`: The request was invalid due to missing or incorrect parameters
+              
+          - `401 Unauthorized`: Does not have the necessary permissions to access the business's transactions
+              
+          - `404 Not Found`: The transaction with specified reference number not found
+              
+          - `500 Internal Server Error`: Unexpected server-side error
+  - name: wallets v2
+    description: >-
+      # Wallet API (v2)
+
+
+      This document describes the v2 Wallet API endpoints for WAAS
+      (Wallet-as-a-Service) integration and testing.
+
+
+      ## Base Path
+
+
+      ```
+
+      /api/v2/wallets
+
+       ```
+
+      ## Endpoints Summary
+
+
+      | Method | Path | Description |
+
+      | --- | --- | --- |
+
+      | POST | `/` | Create a new wallet |
+
+      | GET | `/` | List wallets for a business |
+
+      | GET | `/balance` | Get wallet balance |
+
+      | GET | `/transactions` | Get wallet transaction history |
+
+      | POST | `/upgrade-tier` | Request wallet tier upgrade |
+
+      | GET | `/request-otp` | Request OTP for phone verification |
+
+      | POST | `/validate-otp` | Validate OTP for phone verification |
+
+
+      ---
+
+
+      > **Note: Before testing endpoints 1-5 below you must first test endpoints
+      6-7** 
+        
+
+      ## 1\. Create Wallet
+
+
+      **POST** `/api/v2/wallets/`
+
+
+      Create a new wallet (sub-user) for a business. This endpoint requires
+      business authentication.
+
+
+      ### Authentication
+
+
+      - Requires Bearer token in the `Authorization` header (business context).
+          
+
+      ### Request Body
+
+
+      Content-Type: `application/json`
+
+
+      | Field | Type | Required | Description |
+
+      | --- | --- | --- | --- |
+
+      | walletReference | string | Yes | Unique reference: `[BUSINESS NAME
+      INITIALS][Random 10 Digit][Datetime In Milliseconds]` |
+
+      | walletName | string | Yes | Name for the wallet |
+
+      | phoneVerificationId | number | Yes | ID from successful phone OTP
+      verification |
+
+      | photo | string | Yes | URL to a profile photo (must be a valid
+      downloadable image) |
+
+      | email | string | No | Email address |
+
+      | address | string | Yes | Residential address |
+
+      | dateOfBirth | string | Yes | Date of birth (ISO format, must be 16+
+      years old) |
+
+      | bvn | string | Conditional | 11-digit BVN. Required if NIN is not
+      provided. |
+
+      | nin | string | Conditional | 11-digit NIN. Required if BVN is not
+      provided. |
+
+      | utilityBill | string | No | URL to utility bill image (required for Tier
+      3 upgrade, must be a valid downloadable image) |
+
+
+      **Note:** Either `bvn` or `nin` must be provided. For Tier 2, both are
+      required.
+
+
+      #### Example Request
+
+
+      ``` json
+
+      {
+        "walletReference": "KEGOW12345678901234567890123",
+        "walletName": "John Doe Wallet",
+        "phoneVerificationId": 123,
+        "photo": "https://example.com/photo.jpg",
+        "email": "john.doe@example.com",
+        "address": "123 Main St, Lagos",
+        "dateOfBirth": "2000-01-01",
+        "bvn": "12345678901",
+        "nin": "12345678901"
+      }
+
+       ```
+
+      ### Validation Rules
+
+
+      - `walletReference` must match the required pattern.
+          
+      - `photo` and `utilityBill` (if provided) must be valid downloadable
+      images.
+          
+      - `dateOfBirth` must be at least 16 years ago.
+          
+      - Either `bvn` or `nin` must be provided (or both for Tier 2).
+          
+      - `phoneVerificationId` must be from a successful OTP validation.
+          
+      - Uniqueness is enforced on phone number, NIN, and BVN per business.
+          
+
+      ### Success Response
+
+
+      - **Status:** `201 Created`
+          
+      - **Body:**
+          
+
+      ``` json
+
+      {
+        "accountNumber": "1234567890"
+      }
+
+       ```
+
+      ### Error Responses
+
+
+      - `400 Bad Request` for validation errors or missing/invalid fields.
+          
+      - `401/403 Unauthorized` if authentication or business context is missing.
+          
+      - `409 Conflict` if a wallet with the same phone, NIN, or BVN already
+      exists.
+          
+      - `500 Internal Server Error` for unexpected failures.
+          
+
+      ---
+
+
+      ## 2\. List Wallets
+
+
+      **GET** `/api/v2/wallets/`
+
+
+      Retrieve a paginated list of wallets (sub-users) for the authenticated
+      business. Supports filtering by phone number, wallet reference, or account
+      number.
+
+
+      ### Authentication
+
+
+      - Requires Bearer token in the `Authorization` header (business context).
+          
+
+      ### Query Parameters
+
+
+      | Parameter | Type | Required | Description |
+
+      | --- | --- | --- | --- |
+
+      | page | number | No | Page number (default: 1) |
+
+      | limit | number | No | Number of results per page (default: 10, max: 50)
+      |
+
+      | phoneNumber | string | No | Filter by phone number |
+
+      | walletReference | string | No | Filter by wallet reference |
+
+      | accountNumber | string | No | Filter by account number |
+
+
+      #### Example Request
+
+
+      ```
+
+      GET /api/v2/wallets/?page=1&limit=10&phoneNumber=2348012345678
+
+       ```
+
+      ### Success Response
+
+
+      - **Status:** `200 OK`
+          
+      - **Body:**
+          
+
+      ``` json
+
+      {
+        "wallets": [
+          {
+            "walletName": "John Doe Wallet",
+            "walletReference": "KEGOW12345678901234567890123",
+            "firstname": "John",
+            "lastname": "Doe",
+            "middleName": "A.",
+            "phoneNumber": "2348012345678",
+            "topUpAccountDetails": {
+              "accountNumber": "1234567890",
+              "accountName": "John Doe Wallet",
+              "bankCode": "999",
+              "bankName": "KEGOW BANK",
+              "tier": 1,
+              "balance": "1000.00",
+              "status": "ACTIVE"
+            }
+          }
+        ],
+        "page": 1,
+        "totalCount": 1
+      }
+
+       ```
+
+      ### Error Responses
+
+
+      - `400 Bad Request` for invalid query parameters.
+          
+      - `401/403 Unauthorized` if authentication or business context is missing.
+          
+      - `500 Internal Server Error` for unexpected failures.
+          
+
+      ---
+
+
+      ## 3\. Get Wallet Balance
+
+
+      **GET** `/api/v2/wallets/balance`
+
+
+      Retrieve the available and ledger balance for a specific wallet (sub-user)
+      belonging to the authenticated business.
+
+
+      ### Authentication
+
+
+      Requires Bearer token in the `Authorization` header (business context).
+
+
+      ### Query Parameters
+
+
+      | Parameter | Type | Required | Description |
+
+      | --- | --- | --- | --- |
+
+      | accountNumber | string | Yes | Wallet account number |
+
+
+      #### Example Request
+
+
+      ```
+
+      GET /api/v2/wallets/balance?accountNumber=1234567890
+
+       ```
+
+      ### Success Response
+
+
+      - **Status:** `200 OK`
+          
+      - **Body:**
+          
+
+      ``` json
+
+      {
+        "availableBalance": "950.00",
+        "ledgerBalance": "1000.00",
+        "dailyTransactionValue": "50.00",
+        "dailyTransactionLimit": "10000.00",
+        "singleTransactionLimit": "5000.00"
+      }
+
+       ```
+
+      | Field | Description |
+
+      | --- | --- |
+
+      | availableBalance | Spendable balance (after held funds) |
+
+      | ledgerBalance | Total balance (including held funds) |
+
+      | dailyTransactionValue | Total debits for today |
+
+      | dailyTransactionLimit | Maximum allowed debits per day (tier-based) |
+
+      | singleTransactionLimit | Maximum allowed per transaction (tier-based) |
+
+
+      ### Error Responses
+
+
+      - `400 Bad Request` if `accountNumber` is missing or invalid.
+          
+      - `401/403 Unauthorized` if authentication or business context is missing.
+          
+      - `404 Not Found` if the wallet does not exist or does not belong to the
+      business.
+          
+      - `500 Internal Server Error` for unexpected failures.
+          
+
+      ---
+
+
+      ## 4\. Get Wallet Transactions
+
+
+      **GET** `/api/v2/wallets/transactions`
+
+
+      Retrieve a paginated list of transactions for a specific wallet (sub-user)
+      belonging to the authenticated business. Supports filtering by date and
+      status.
+
+
+      ### Authentication
+
+
+      - Requires Bearer token in the `Authorization` header (business context).
+          
+
+      ### Query Parameters
+
+
+      | Parameter | Type | Required | Description |
+
+      | --- | --- | --- | --- |
+
+      | accountNumber | string | Yes | Wallet account number |
+
+      | page | number | No | Page number (default: 1) |
+
+      | limit | number | Yes | Number of results per page |
+
+      | startDate | string | No | Filter by start date (yyyy-mm-dd) |
+
+      | endDate | string | No | Filter by end date (yyyy-mm-dd) |
+
+      | status | string | No | Filter by status: `SUCCESS` or `FAILED` |
+
+
+      #### Example Request
+
+
+      ```
+
+      GET
+      /api/v2/wallets/transactions?accountNumber=1234567890&limit=10&page=1&startDate=2024-01-01&endDate=2024-01-31&status=SUCCESS
+
+       ```
+
+      ### Success Response
+
+
+      - **Status:** `200 OK`
+          
+      - **Body:**
+          
+
+      ``` json
+
+      {
+        "data": [
+          {
+            "transactionReference": "TXN123456",
+            "paymentReference": "PAY123456",
+            "availableBalanceAfter": "950.00",
+            "sender": "1234567890",
+            "senderName": "John Doe Wallet",
+            "receiver": "0987654321",
+            "receiverName": "Jane Smith Wallet",
+            "amount": "50.00",
+            "transactionDate": "2024-01-15T10:00:00Z",
+            "transactionType": "DEBIT",
+            "message": "Payment for services",
+            "narration": "Invoice #1234",
+            "status": "SUCCESS"
+          }
+        ],
+        "page": 1,
+        "totalCount": 1
+      }
+
+       ```
+
+      ### Error Responses
+
+
+      - `400 Bad Request` for missing or invalid parameters.
+          
+      - `401/403 Unauthorized` if authentication or business context is missing.
+          
+      - `404 Not Found` if the wallet does not exist or does not belong to the
+      business.
+          
+      - `500 Internal Server Error` for unexpected failures.
+          
+
+      ---
+
+
+      ## 5\. Upgrade Wallet Tier
+
+
+      **POST** `/api/v2/wallets/upgrade-tier`
+
+
+      Request a tier upgrade for a wallet (sub-user). Tier 2 upgrades are
+      automatic if requirements are met; Tier 3 upgrades require admin approval
+      and a utility bill.
+
+
+      ### Authentication
+
+
+      - Requires Bearer token in the `Authorization` header (business context).
+          
+
+      ### Request Body
+
+
+      Content-Type: `application/json`
+
+
+      | Field | Type | Required | Description |
+
+      | --- | --- | --- | --- |
+
+      | accountNumber | string | Yes | Wallet account number |
+
+      | bvn | string | Conditional | 11-digit BVN. Required for Tier 2 if not
+      already provided. |
+
+      | nin | string | Conditional | 11-digit NIN. Required for Tier 2 if not
+      already provided. |
+
+      | utilityBill | string | Conditional | URL to utility bill image (required
+      for Tier 3 upgrade) |
+
+
+      **Note:**
+
+
+      - For Tier 2: Either `bvn` or `nin` must be provided if not already on the
+      account.
+          
+      - For Tier 3: `utilityBill` is required, and the user must already be at
+      Tier 2.
+          
+
+      #### Example Request (Tier 2)
+
+
+      ``` json
+
+      {
+        "accountNumber": "1234567890",
+        "bvn": "12345678901"
+      }
+
+       ```
+
+      #### Example Request (Tier 3)
+
+
+      ``` json
+
+      {
+        "accountNumber": "1234567890",
+        "utilityBill": "https://example.com/utility-bill.jpg"
+      }
+
+       ```
+
+      ### Success Response
+
+
+      - **Status:** `200 OK`
+          
+      - **Body (Tier 2):**
+          
+
+      ``` json
+
+      {
+        "success": true,
+        "currentTier": 1,
+        "targetTier": 2,
+        "user": {
+          /* user object */
+        },
+        "requiresAdminApproval": false,
+        "message": "Successfully upgraded to Tier 2"
+      }
+
+       ```
+
+      - **Body (Tier 3):**
+          
+
+      ``` json
+
+      {
+        "success": true,
+        "currentTier": 2,
+        "targetTier": 3,
+        "user": {
+          /* user object */
+        },
+        "requiresAdminApproval": true,
+        "message": "Tier 3 upgrade request submitted for admin approval"
+      }
+
+       ```
+
+      ### Error Responses
+
+
+      - `400 Bad Request` for validation errors or missing/invalid fields.
+          
+      - `401/403 Unauthorized` if authentication or business context is missing.
+          
+      - `404 Not Found` if the wallet does not exist or does not belong to the
+      business.
+          
+      - `409 Conflict` if NIN/BVN is already associated with another account.
+          
+      - `500 Internal Server Error` for unexpected failures.
+          
+
+      ---
+
+
+      ## 6\. Request OTP
+
+
+      **GET** `/api/v2/wallets/request-otp`
+
+
+      Request an OTP (One-Time Password) for phone number verification. This is
+      required before creating a wallet.
+
+
+      ### Authentication
+
+
+      - Requires Bearer token in the `Authorization` header (business context).
+          
+
+      ### Query Parameters
+
+
+      | Parameter | Type | Required | Description |
+
+      | --- | --- | --- | --- |
+
+      | phoneNumber | string | Yes | Phone number in format `234XXXXXXXXXX`
+      (Nigerian) |
+
+
+      #### Example Request
+
+
+      ```
+
+      GET /api/v2/wallets/request-otp?phoneNumber=2348012345678
+
+       ```
+
+      ### Success Response
+
+
+      - **Status:** `200 OK`
+          
+      - **Body:**
+          
+
+      ``` json
+
+      {
+        "success": true,
+        "message": "OTP request successful"
+      }
+
+       ```
+
+      ### Error Responses
+
+
+      - `400 Bad Request` for invalid or missing phone number.
+          
+      - `401/403 Unauthorized` if authentication or business context is missing.
+          
+      - `500 Internal Server Error` for unexpected failures.
+          
+
+      ---
+
+
+      ## 7\. Validate OTP
+
+
+      **POST** `/api/v2/wallets/validate-`
+
+
+      Validate an OTP (One-Time Password) for phone number verification. This is
+      required before creating a wallet.
+
+
+      ### Authentication
+
+
+      - Requires Bearer token in the `Authorization` header (business context).
+          
+
+      ### Request Body
+
+
+      Content-Type: `application/json`
+
+
+      | Field | Type | Required | Description |
+
+      | --- | --- | --- | --- |
+
+      | phoneNumber | string | Yes | Phone number in format `234XXXXXXXXXX`
+      (Nigerian) |
+
+      | OTP | string | Yes | 6-digit OTP code |
+
+
+      #### Example Request
+
+
+      ``` json
+
+      {
+        "phoneNumber": "+2348012345678",
+        "OTP": "123456"
+      }
+
+       ```
+
+      ### Success Response
+
+
+      - **Status:** `200 OK`
+          
+      - **Body:**
+          
+
+      ``` json
+
+      {
+        "success": true,
+        "message": "OTP validation successful",
+        "phoneVerificationId":"5816a53a-0787-4bed-8c29-43448fcf24bf"
+      }
+
+       ```
+
+      ### Error Responses
+
+
+      - `400 Bad Request` for invalid or expired OTP.
+          
+      - `401/403 Unauthorized` if authentication or business context is missing.
+          
+      - `404 Not Found` if the phone number record does not exist.
+          
+      - `500 Internal Server Error` for unexpected failures.
+  - name: Phone number verification
+    description: >-
+      This document explains how to use the enpoints for requesting and
+      validating OTP for a phone number users must test this first before
+      testing the Wallet API endpoints. You will get a Verification Id that
+      would be used in creating wallet
+  - name: webhook
+    description: >-
+      The `TransferWebhookPayload` interface represents the structure of the
+      payload that your system will receive when certain transfer-related events
+      occur. Each field provides important details about the transfer, such as
+      the sender, receiver, amounts, and transaction status.
+
+
+      Here's a breakdown of each field:
+
+
+      - **businessId (optional)**: The ID of the business (if available).
+          
+      - **amount**: The amount transferred in the transaction.
+          
+      - **sender**: The name of the sender.
+          
+      - **senderAccount**: The account number or identifier of the sender.
+          
+      - **transactionDate**: The timestamp when the transaction occurred.
+          
+      - **transactionReference**: A unique reference ID for the transaction.
+          
+      - **transactionStatus**: The status of the transaction (e.g., successful
+      or failed).
+          
+      - **receiver**: The name of the receiver.
+          
+      - **receiverAccount**: The account number or identifier of the receiver.
+          
+      - **receiverPhone (optional)**: The phone number of the receiver (if
+      available).
+          
+      - **narration**: A brief description or note about the transaction.
+          
+      - **transactionType**: Specifies the event type of the transfer (inward or
+      outward).
+          
+
+      ### Example Webhook Payload for Inward Transfer Success
+
+
+      For an **Inward Transfer Success**, the webhook payload might look like
+      this:
+
+
+      ``` json
+
+      {
+        "businessId": "12345",
+        "amount": 500.00,
+        "sender": "John Doe",
+        "senderAccount": "101000001053",
+        "transactionDate": "2025-02-01T12:34:56Z",
+        "transactionReference": "TXN1234567890",
+        "transactionStatus": "successful",
+        "receiver": "Jane Smith",
+        "receiverAccount": "202000003084",
+        "receiverPhone": "09012345678",
+        "narration": "Payment for services",
+        "transactionType": "INWARD__TRANSFER_SUCCESS"
+      }
+
+       ```
+
+      ### Example Webhook Payload for Outward Transfer Success
+
+
+      For an **Outward Transfer Success**, the webhook payload might look like
+      this:
+
+
+      ``` json
+
+      {
+        "businessId": "12345",
+        "amount": 200.00,
+        "sender": "Jane Smith",
+        "senderAccount": "202000003084",
+        "transactionDate": "2025-02-01T13:45:23Z",
+        "transactionReference": "TXN0987654321",
+        "transactionStatus": "successful",
+        "receiver": "David Lee",
+        "receiverAccount": "303000004115",
+        "narration": "Payment for invoice #456",
+        "transactionType": "OUTWARD__TRANSFER_SUCCESS"
+      }
+
+       ```
+
+      ### Example Webhook Payload for Outward Transfer Failure
+
+
+      For an **Outward Transfer Failure**, the webhook payload might look like
+      this:
+
+
+      ``` json
+
+      {
+        "businessId": "12345",
+        "amount": 150.00,
+        "sender": "David Lee",
+        "senderAccount": "303000004115",
+        "transactionDate": "2025-02-01T14:10:30Z",
+        "transactionReference": "TXN1122334455",
+        "transactionStatus": "failed",
+        "receiver": "Eve Adams",
+        "receiverAccount": "404000005224",
+        "narration": "Payment attempt failed due to insufficient funds",
+        "transactionType": "OUTWARD__TRANSFER_FAILURE"
+      }
+
+       ```
+
+      ### Enum Explanation: `TransferEventType`
+
+
+      The `TransferEventType` enum specifies the type of transfer event that
+      triggered the webhook notification. Here’s the breakdown:
+
+
+      - **INWARD__TRANSFER_SUCCESS**: This event type is triggered when an
+      inward transfer (money coming into your business or account) is
+      successful.
+          
+      - **OUTWARD__TRANSFER_SUCCESS**: This event type is triggered when an
+      outward transfer (money going out from your business or account) is
+      successful.
+          
+      - **OUTWARD__TRANSFER_FAILURE**: This event type is triggered when an
+      outward transfer fails (due to reasons such as insufficient funds, invalid
+      account details, etc.).
+          
+
+      ### Example Use of Enum in Payload
+
+
+      In the webhook payload examples provided above, the `transactionType`
+      field corresponds to one of the values in the `TransferEventType` enum,
+      which will allow your system to process each event differently based on
+      the type of transfer.
+
+
+      For example:
+
+
+      - If `transactionType` is `INWARD__TRANSFER_SUCCESS`, your system will
+      know it needs to handle a successful incoming transfer.
+          
+      - If `transactionType` is `OUTWARD__TRANSFER_FAILURE`, your system will
+      know the transfer attempt was unsuccessful and handle it accordingly.
+          
+
+      ### Handling Webhook Events
+
+
+      When your system receives a webhook notification, you will need to verify
+      the event type and then process the data as required. For example, you
+      might:
+
+
+      - Record the transaction in your database.
+          
+      - Update the status of the transfer in your system.
+          
+      - Send notifications to the user about the transaction’s success or
+      failure.
+          
+
+      This interface and enum structure will help streamline the processing of
+      transfer-related events in your application.
+  - name: kyc
+    description: document for testing the endpoints for verifying NIN and BVN
