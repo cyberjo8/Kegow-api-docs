@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkkegow_api_website=globalThis.webpackChunkkegow_api_website||[]).push([[9858],{45516:e=>{e.exports=JSON.parse('{"name":"docusaurus-plugin-content-blog","id":"default"}')}}]);

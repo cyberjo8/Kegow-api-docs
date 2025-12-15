@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkkegow_api_website=globalThis.webpackChunkkegow_api_website||[]).push([[1707],{79954:e=>{e.exports=JSON.parse('{"metadata":{"permalink":"/Kegow-api-docs/blog","page":1,"postsPerPage":10,"totalPages":1,"totalCount":4,"blogDescription":"Blog","blogTitle":"Blog"}}')}}]);

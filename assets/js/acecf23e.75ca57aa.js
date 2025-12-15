@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkkegow_api_website=globalThis.webpackChunkkegow_api_website||[]).push([[1903],{1912:o=>{o.exports=JSON.parse('{"blogBasePath":"/Kegow-api-docs/blog","blogTitle":"Blog","authorsListPath":"/Kegow-api-docs/blog/authors"}')}}]);
