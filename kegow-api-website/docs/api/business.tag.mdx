@@ -1,0 +1,78 @@
+---
+id: business
+title: "Business"
+description: "Business"
+custom_edit_url: null
+---
+
+
+
+### Business API Documentation
+
+This API retrieves business details and transactions.
+
+To generate the client keylogin to the Kegow business web applicaton, go to security and copy the client key. Then pass in the variable value in the global clientKey variable.
+
+#### 1.) Get Business details
+
+- **Endpoint:** `GET api/business/me`
+    
+- **Description:** This endpoint retrieves the details of the current user's business.
+    
+- **Response:**
+    
+    - `200 OK`: The business information was retrieved successfully.
+        
+    - `400 Bad Request`: The request was invalid due to missing or incorrect parameters
+        
+    - `404 Not Found`: User's business wasn't found
+        
+    - `500 Internal Server Error`: Unexpected server-side error
+        
+
+#### 2.) Get All Transactions
+
+- **Endpoint:** `GET api/business/me/transactions?startDate&EndDate&page&limit`
+    
+- **Description:** This endpoint retrieves the transactions for the authenticated business within the specified date range. The request should include the start date, end date, page number, and limit for the number of transactions per page.
+    
+- **Response:**
+    
+    - `200 OK`: The transactions were recieved successfully
+        
+    - `400 Bad Request`: The request was invalid due to missing or incorrect parameters
+        
+    - `401 Unauthorized`: Does not have the necessary permissions to access the business's transactions
+        
+    - `404 Not Found`: Business with authenticated user's ID not found
+        
+    - `500 Internal Server Error`: Unexpected server-side error
+        
+
+### 3.) Get Business Transactions by Ref
+
+- **Endpoint:** `GET api/business/me/transactions/refNumber`
+    
+- **Description:** This endpoint allows you to retrieve the details of a specific business transaction through the Reference Number.
+    
+- **Response:**
+    
+    - `200 OK`: The transaction details were retrieved successfully
+        
+    - `400 Bad Request`: The request was invalid due to missing or incorrect parameters
+        
+    - `401 Unauthorized`: Does not have the necessary permissions to access the business's transactions
+        
+    - `404 Not Found`: The transaction with specified reference number not found
+        
+    - `500 Internal Server Error`: Unexpected server-side error
+
+
+
+```mdx-code-block
+import DocCardList from '@theme/DocCardList';
+import {useCurrentSidebarCategory} from '@docusaurus/theme-common';
+
+<DocCardList items={useCurrentSidebarCategory().items}/>
+```
+      

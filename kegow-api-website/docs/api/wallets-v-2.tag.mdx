@@ -1,0 +1,552 @@
+---
+id: wallets-v-2
+title: "wallets v2"
+description: "wallets v2"
+custom_edit_url: null
+---
+
+
+
+# Wallet API (v2)
+
+This document describes the v2 Wallet API endpoints for WAAS (Wallet-as-a-Service) integration and testing.
+
+## Base Path
+
+```
+/api/v2/wallets
+
+ ```
+
+## Endpoints Summary
+
+| Method | Path | Description |
+| --- | --- | --- |
+| POST | `/` | Create a new wallet |
+| GET | `/` | List wallets for a business |
+| GET | `/balance` | Get wallet balance |
+| GET | `/transactions` | Get wallet transaction history |
+| POST | `/upgrade-tier` | Request wallet tier upgrade |
+| GET | `/request-otp` | Request OTP for phone verification |
+| POST | `/validate-otp` | Validate OTP for phone verification |
+
+---
+
+> **Note: Before testing endpoints 1-5 below you must first test endpoints 6-7** 
+  
+
+## 1\. Create Wallet
+
+**POST** `/api/v2/wallets/`
+
+Create a new wallet (sub-user) for a business. This endpoint requires business authentication.
+
+### Authentication
+
+- Requires Bearer token in the `Authorization` header (business context).
+    
+
+### Request Body
+
+Content-Type: `application/json`
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| walletReference | string | Yes | Unique reference: `[BUSINESS NAME INITIALS][Random 10 Digit][Datetime In Milliseconds]` |
+| walletName | string | Yes | Name for the wallet |
+| phoneVerificationId | number | Yes | ID from successful phone OTP verification |
+| photo | string | Yes | URL to a profile photo (must be a valid downloadable image) |
+| email | string | No | Email address |
+| address | string | Yes | Residential address |
+| dateOfBirth | string | Yes | Date of birth (ISO format, must be 16+ years old) |
+| bvn | string | Conditional | 11-digit BVN. Required if NIN is not provided. |
+| nin | string | Conditional | 11-digit NIN. Required if BVN is not provided. |
+| utilityBill | string | No | URL to utility bill image (required for Tier 3 upgrade, must be a valid downloadable image) |
+
+**Note:** Either `bvn` or `nin` must be provided. For Tier 2, both are required.
+
+#### Example Request
+
+``` json
+{
+  "walletReference": "KEGOW12345678901234567890123",
+  "walletName": "John Doe Wallet",
+  "phoneVerificationId": 123,
+  "photo": "https://example.com/photo.jpg",
+  "email": "john.doe@example.com",
+  "address": "123 Main St, Lagos",
+  "dateOfBirth": "2000-01-01",
+  "bvn": "12345678901",
+  "nin": "12345678901"
+}
+
+ ```
+
+### Validation Rules
+
+- `walletReference` must match the required pattern.
+    
+- `photo` and `utilityBill` (if provided) must be valid downloadable images.
+    
+- `dateOfBirth` must be at least 16 years ago.
+    
+- Either `bvn` or `nin` must be provided (or both for Tier 2).
+    
+- `phoneVerificationId` must be from a successful OTP validation.
+    
+- Uniqueness is enforced on phone number, NIN, and BVN per business.
+    
+
+### Success Response
+
+- **Status:** `201 Created`
+    
+- **Body:**
+    
+
+``` json
+{
+  "accountNumber": "1234567890"
+}
+
+ ```
+
+### Error Responses
+
+- `400 Bad Request` for validation errors or missing/invalid fields.
+    
+- `401/403 Unauthorized` if authentication or business context is missing.
+    
+- `409 Conflict` if a wallet with the same phone, NIN, or BVN already exists.
+    
+- `500 Internal Server Error` for unexpected failures.
+    
+
+---
+
+## 2\. List Wallets
+
+**GET** `/api/v2/wallets/`
+
+Retrieve a paginated list of wallets (sub-users) for the authenticated business. Supports filtering by phone number, wallet reference, or account number.
+
+### Authentication
+
+- Requires Bearer token in the `Authorization` header (business context).
+    
+
+### Query Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| page | number | No | Page number (default: 1) |
+| limit | number | No | Number of results per page (default: 10, max: 50) |
+| phoneNumber | string | No | Filter by phone number |
+| walletReference | string | No | Filter by wallet reference |
+| accountNumber | string | No | Filter by account number |
+
+#### Example Request
+
+```
+GET /api/v2/wallets/?page=1&limit=10&phoneNumber=2348012345678
+
+ ```
+
+### Success Response
+
+- **Status:** `200 OK`
+    
+- **Body:**
+    
+
+``` json
+{
+  "wallets": [
+    {
+      "walletName": "John Doe Wallet",
+      "walletReference": "KEGOW12345678901234567890123",
+      "firstname": "John",
+      "lastname": "Doe",
+      "middleName": "A.",
+      "phoneNumber": "2348012345678",
+      "topUpAccountDetails": {
+        "accountNumber": "1234567890",
+        "accountName": "John Doe Wallet",
+        "bankCode": "999",
+        "bankName": "KEGOW BANK",
+        "tier": 1,
+        "balance": "1000.00",
+        "status": "ACTIVE"
+      }
+    }
+  ],
+  "page": 1,
+  "totalCount": 1
+}
+
+ ```
+
+### Error Responses
+
+- `400 Bad Request` for invalid query parameters.
+    
+- `401/403 Unauthorized` if authentication or business context is missing.
+    
+- `500 Internal Server Error` for unexpected failures.
+    
+
+---
+
+## 3\. Get Wallet Balance
+
+**GET** `/api/v2/wallets/balance`
+
+Retrieve the available and ledger balance for a specific wallet (sub-user) belonging to the authenticated business.
+
+### Authentication
+
+Requires Bearer token in the `Authorization` header (business context).
+
+### Query Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| accountNumber | string | Yes | Wallet account number |
+
+#### Example Request
+
+```
+GET /api/v2/wallets/balance?accountNumber=1234567890
+
+ ```
+
+### Success Response
+
+- **Status:** `200 OK`
+    
+- **Body:**
+    
+
+``` json
+{
+  "availableBalance": "950.00",
+  "ledgerBalance": "1000.00",
+  "dailyTransactionValue": "50.00",
+  "dailyTransactionLimit": "10000.00",
+  "singleTransactionLimit": "5000.00"
+}
+
+ ```
+
+| Field | Description |
+| --- | --- |
+| availableBalance | Spendable balance (after held funds) |
+| ledgerBalance | Total balance (including held funds) |
+| dailyTransactionValue | Total debits for today |
+| dailyTransactionLimit | Maximum allowed debits per day (tier-based) |
+| singleTransactionLimit | Maximum allowed per transaction (tier-based) |
+
+### Error Responses
+
+- `400 Bad Request` if `accountNumber` is missing or invalid.
+    
+- `401/403 Unauthorized` if authentication or business context is missing.
+    
+- `404 Not Found` if the wallet does not exist or does not belong to the business.
+    
+- `500 Internal Server Error` for unexpected failures.
+    
+
+---
+
+## 4\. Get Wallet Transactions
+
+**GET** `/api/v2/wallets/transactions`
+
+Retrieve a paginated list of transactions for a specific wallet (sub-user) belonging to the authenticated business. Supports filtering by date and status.
+
+### Authentication
+
+- Requires Bearer token in the `Authorization` header (business context).
+    
+
+### Query Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| accountNumber | string | Yes | Wallet account number |
+| page | number | No | Page number (default: 1) |
+| limit | number | Yes | Number of results per page |
+| startDate | string | No | Filter by start date (yyyy-mm-dd) |
+| endDate | string | No | Filter by end date (yyyy-mm-dd) |
+| status | string | No | Filter by status: `SUCCESS` or `FAILED` |
+
+#### Example Request
+
+```
+GET /api/v2/wallets/transactions?accountNumber=1234567890&limit=10&page=1&startDate=2024-01-01&endDate=2024-01-31&status=SUCCESS
+
+ ```
+
+### Success Response
+
+- **Status:** `200 OK`
+    
+- **Body:**
+    
+
+``` json
+{
+  "data": [
+    {
+      "transactionReference": "TXN123456",
+      "paymentReference": "PAY123456",
+      "availableBalanceAfter": "950.00",
+      "sender": "1234567890",
+      "senderName": "John Doe Wallet",
+      "receiver": "0987654321",
+      "receiverName": "Jane Smith Wallet",
+      "amount": "50.00",
+      "transactionDate": "2024-01-15T10:00:00Z",
+      "transactionType": "DEBIT",
+      "message": "Payment for services",
+      "narration": "Invoice #1234",
+      "status": "SUCCESS"
+    }
+  ],
+  "page": 1,
+  "totalCount": 1
+}
+
+ ```
+
+### Error Responses
+
+- `400 Bad Request` for missing or invalid parameters.
+    
+- `401/403 Unauthorized` if authentication or business context is missing.
+    
+- `404 Not Found` if the wallet does not exist or does not belong to the business.
+    
+- `500 Internal Server Error` for unexpected failures.
+    
+
+---
+
+## 5\. Upgrade Wallet Tier
+
+**POST** `/api/v2/wallets/upgrade-tier`
+
+Request a tier upgrade for a wallet (sub-user). Tier 2 upgrades are automatic if requirements are met; Tier 3 upgrades require admin approval and a utility bill.
+
+### Authentication
+
+- Requires Bearer token in the `Authorization` header (business context).
+    
+
+### Request Body
+
+Content-Type: `application/json`
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| accountNumber | string | Yes | Wallet account number |
+| bvn | string | Conditional | 11-digit BVN. Required for Tier 2 if not already provided. |
+| nin | string | Conditional | 11-digit NIN. Required for Tier 2 if not already provided. |
+| utilityBill | string | Conditional | URL to utility bill image (required for Tier 3 upgrade) |
+
+**Note:**
+
+- For Tier 2: Either `bvn` or `nin` must be provided if not already on the account.
+    
+- For Tier 3: `utilityBill` is required, and the user must already be at Tier 2.
+    
+
+#### Example Request (Tier 2)
+
+``` json
+{
+  "accountNumber": "1234567890",
+  "bvn": "12345678901"
+}
+
+ ```
+
+#### Example Request (Tier 3)
+
+``` json
+{
+  "accountNumber": "1234567890",
+  "utilityBill": "https://example.com/utility-bill.jpg"
+}
+
+ ```
+
+### Success Response
+
+- **Status:** `200 OK`
+    
+- **Body (Tier 2):**
+    
+
+``` json
+{
+  "success": true,
+  "currentTier": 1,
+  "targetTier": 2,
+  "user": {
+    /* user object */
+  },
+  "requiresAdminApproval": false,
+  "message": "Successfully upgraded to Tier 2"
+}
+
+ ```
+
+- **Body (Tier 3):**
+    
+
+``` json
+{
+  "success": true,
+  "currentTier": 2,
+  "targetTier": 3,
+  "user": {
+    /* user object */
+  },
+  "requiresAdminApproval": true,
+  "message": "Tier 3 upgrade request submitted for admin approval"
+}
+
+ ```
+
+### Error Responses
+
+- `400 Bad Request` for validation errors or missing/invalid fields.
+    
+- `401/403 Unauthorized` if authentication or business context is missing.
+    
+- `404 Not Found` if the wallet does not exist or does not belong to the business.
+    
+- `409 Conflict` if NIN/BVN is already associated with another account.
+    
+- `500 Internal Server Error` for unexpected failures.
+    
+
+---
+
+## 6\. Request OTP
+
+**GET** `/api/v2/wallets/request-otp`
+
+Request an OTP (One-Time Password) for phone number verification. This is required before creating a wallet.
+
+### Authentication
+
+- Requires Bearer token in the `Authorization` header (business context).
+    
+
+### Query Parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| phoneNumber | string | Yes | Phone number in format `234XXXXXXXXXX` (Nigerian) |
+
+#### Example Request
+
+```
+GET /api/v2/wallets/request-otp?phoneNumber=2348012345678
+
+ ```
+
+### Success Response
+
+- **Status:** `200 OK`
+    
+- **Body:**
+    
+
+``` json
+{
+  "success": true,
+  "message": "OTP request successful"
+}
+
+ ```
+
+### Error Responses
+
+- `400 Bad Request` for invalid or missing phone number.
+    
+- `401/403 Unauthorized` if authentication or business context is missing.
+    
+- `500 Internal Server Error` for unexpected failures.
+    
+
+---
+
+## 7\. Validate OTP
+
+**POST** `/api/v2/wallets/validate-`
+
+Validate an OTP (One-Time Password) for phone number verification. This is required before creating a wallet.
+
+### Authentication
+
+- Requires Bearer token in the `Authorization` header (business context).
+    
+
+### Request Body
+
+Content-Type: `application/json`
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| phoneNumber | string | Yes | Phone number in format `234XXXXXXXXXX` (Nigerian) |
+| OTP | string | Yes | 6-digit OTP code |
+
+#### Example Request
+
+``` json
+{
+  "phoneNumber": "+2348012345678",
+  "OTP": "123456"
+}
+
+ ```
+
+### Success Response
+
+- **Status:** `200 OK`
+    
+- **Body:**
+    
+
+``` json
+{
+  "success": true,
+  "message": "OTP validation successful",
+  "phoneVerificationId":"5816a53a-0787-4bed-8c29-43448fcf24bf"
+}
+
+ ```
+
+### Error Responses
+
+- `400 Bad Request` for invalid or expired OTP.
+    
+- `401/403 Unauthorized` if authentication or business context is missing.
+    
+- `404 Not Found` if the phone number record does not exist.
+    
+- `500 Internal Server Error` for unexpected failures.
+
+
+
+```mdx-code-block
+import DocCardList from '@theme/DocCardList';
+import {useCurrentSidebarCategory} from '@docusaurus/theme-common';
+
+<DocCardList items={useCurrentSidebarCategory().items}/>
+```
+      
