@@ -29,7 +29,8 @@ const config = {
   // If you aren't using GitHub pages, you don't need these.
   organizationName: "cyberjo8", // Usually your GitHub org/user name.
   projectName: "Kegow-api-docs", // Usually your repo name.
-  trailingSlash: false,
+  deploymentBranch: 'gh-pages',
+  trailingSlash: true,
   onBrokenLinks: "throw",
 
   // Even if you don't use internationalization, you can use this field to set
@@ -168,7 +169,7 @@ const config = {
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} My Project, Inc. Built with Docusaurus.`,
+        copyright: `Copyright © ${new Date().getFullYear()} Kegow Business.`,
       },
       prism: {
         theme: prismThemes.github,
